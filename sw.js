@@ -1,5 +1,5 @@
 // Guarda todo el juego en el teléfono para que funcione sin conexión.
-const CACHE = "keko-e52b4be86c";
+const CACHE = "keko-9d5c9425b8";
 const FICHEROS = ["./", "index.html", "kekoblast.py", "web.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 
 self.addEventListener("install", e => e.waitUntil(

@@ -14,6 +14,16 @@ body.animales{background:linear-gradient(#7c3f12,#2a1304)}
 body.oceano{background:linear-gradient(#075985,#031c2e)}
 body.espacio{background:linear-gradient(#1e1b4b,#000)}
 body.dulces{background:linear-gradient(#9d174d,#3b0820)}
+/* Season: cada fiesta tiene su fondo y su paleta de bloques */
+body.halloween{background:linear-gradient(#3b0764,#1c0a00 70%,#7c2d12);--p1:#7e22ce;--p2:#65a30d;--p3:#4c1d95;--p4:#f97316;--p5:#ea580c;--p6:#84cc16;--p7:#b91c1c}
+body.navidad{background:linear-gradient(#0c4a6e,#052e16);--p1:#dc2626;--p2:#e0f2fe;--p3:#15803d;--p4:#eab308;--p5:#b91c1c;--p6:#16a34a;--p7:#ef4444}
+body.carnaval{background:linear-gradient(135deg,#86198f,#1d4ed8 55%,#0f766e);--p1:#d946ef;--p2:#22d3ee;--p3:#6366f1;--p4:#fde047;--p5:#fb7185;--p6:#4ade80;--p7:#f43f5e}
+body.pascua{background:linear-gradient(#0e7490,#3f6212);--p1:#c084fc;--p2:#67e8f9;--p3:#93c5fd;--p4:#fde68a;--p5:#fdba74;--p6:#86efac;--p7:#f9a8d4}
+body.feria{background:linear-gradient(#b91c1c,#7f1d1d 55%,#14532d);--p1:#e11d48;--p2:#f8fafc;--p3:#15803d;--p4:#facc15;--p5:#fb923c;--p6:#22c55e;--p7:#dc2626}
+body.verano{background:linear-gradient(#0284c7,#0369a1 55%,#a16207);--p1:#f472b6;--p2:#2dd4bf;--p3:#2563eb;--p4:#fbbf24;--p5:#fb923c;--p6:#a3e635;--p7:#f87171}
+#lluvia{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1;opacity:.45}
+#lluvia i{position:absolute;top:-40px;font-style:normal;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(30px,110vh) rotate(360deg)}}
 #app{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);max-width:480px;margin:0 auto;display:flex;flex-direction:column}
 .pantalla{flex:1;min-height:0;display:none;flex-direction:column;align-items:center;padding:12px;gap:12px}
 .pantalla.activa{display:flex}
@@ -22,19 +32,26 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 button:disabled{filter:grayscale(1);opacity:.5}
 button.verde{background:#16a34a}button.naranja{background:#ea580c}button.gris{background:#475569}
 .chico{padding:8px 12px}
-#menu{justify-content:center}
+#menu{justify-content:center;gap:9px;overflow:hidden}
+.pantalla{position:relative;z-index:2}
 #logo{display:grid;grid-template-columns:repeat(4,34px);grid-auto-rows:34px;gap:2px}
 h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow:0 4px 0 #ea580c}
 #menu button{width:250px;font-size:20px}
 /* bloques con bisel, como el Tetris clásico */
 .b{border-radius:4px;background:var(--c);border:solid;border-width:14%;border-color:rgba(255,255,255,.55) rgba(0,0,0,.2) rgba(0,0,0,.4) rgba(255,255,255,.25);position:relative}
-.c1{--c:#a855f7}.c2{--c:#06b6d4}.c3{--c:#3b82f6}.c4{--c:#eab308}.c5{--c:#f97316}.c6{--c:#22c55e}.c7{--c:#ef4444}.c8{--c:#64748b}
+.c1{--c:var(--p1,#a855f7)}.c2{--c:var(--p2,#06b6d4)}.c3{--c:var(--p3,#3b82f6)}.c4{--c:var(--p4,#eab308)}.c5{--c:var(--p5,#f97316)}.c6{--c:var(--p6,#22c55e)}.c7{--c:var(--p7,#ef4444)}.c8{--c:#64748b}.c9{--c:#334155}
+.especial{animation:late .8s infinite alternate}
+@keyframes late{to{filter:brightness(1.5);box-shadow:0 0 10px #fff}}
+.agrietado::after{opacity:.4}
+#bSeason{background:linear-gradient(90deg,#c026d3,#ea580c)}
+#notaSeason{font-size:13px;opacity:.75;margin-top:-6px}
 .gema::after{content:attr(data-g);position:absolute;inset:-20%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--lado)*.6)}
 #cabecera{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #marcador{text-align:center;flex:1}
 #puntos{font-size:38px;font-weight:900;line-height:1.1}
 #info{font-size:14px;opacity:.85;min-height:18px}
-#combo{height:24px;font-weight:900;color:#facc15;font-size:18px}
+#combo{height:24px;font-weight:900;color:#facc15;font-size:18px;white-space:nowrap}
+#combo.pista{color:#fff;font-size:12px;font-weight:600;line-height:24px}
 #tablero{display:grid;grid-template-columns:repeat(8,var(--lado));grid-auto-rows:var(--lado);gap:2px;padding:6px;background:rgba(0,0,0,.45);border-radius:10px;border:2px solid rgba(255,255,255,.15)}
 .celda{background:rgba(255,255,255,.06);border-radius:4px}
 .celda.sombra{background:rgba(255,255,255,.35)}
@@ -45,13 +62,10 @@ h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow
 .pieza .b{--lado:var(--p)}
 .hueco.nocabe{opacity:.35}
 #fantasma{position:fixed;pointer-events:none;z-index:20;opacity:.92}
-#banner{height:54px;flex:none;display:none;align-items:center;justify-content:center;gap:10px;background:#f1f5f9;color:#0f172a;font-size:14px}
-#banner small{background:#facc15;border-radius:4px;padding:1px 5px;font-weight:700}
 .capa{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(3,5,20,.88);z-index:30;text-align:center;padding:24px}
 .capa.activa{display:flex}
 .capa button{min-width:240px}
 .capa h2{font-size:32px}
-#anuncio{z-index:40;background:#020617}
 #cartel{font-size:70px}
 #lista{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;overflow-y:auto;touch-action:pan-y;padding-bottom:6px}
 #lista button{padding:8px 0;font-size:18px;line-height:1.2}
@@ -79,6 +93,8 @@ h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow
     <div>Récord: <b id="record">0</b></div>
     <button class="verde" id="bClasico">Modo Clásico</button>
     <button class="naranja" id="bAventura">Modo Aventura</button>
+    <button id="bSeason">Season</button>
+    <div id="notaSeason"></div>
     <button class="gris" id="bAyuda">Cómo jugar</button>
     <button class="gris chico" id="bSonido"></button>
   </section>
@@ -87,6 +103,7 @@ h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow
     <div id="cabecera2" style="display:flex;width:100%;justify-content:space-between;align-items:center">
       <button class="gris chico" data-menu>◀</button><b id="temporada"></b><span style="width:40px"></span>
     </div>
+    <div id="poder" style="text-align:center;font-size:14px"></div>
     <div id="lista"></div>
   </section>
 
@@ -100,14 +117,11 @@ h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow
     <div id="tablero"></div>
     <div id="bandeja"></div>
   </section>
-
-  <div id="banner"><small>Anuncio de prueba</small><span></span></div>
 </div>
 
 <div id="fin" class="capa">
   <div id="cartel"></div><h2 id="finTitulo"></h2><div id="finTexto"></div>
-  <button class="verde" id="bVideo">▶ Ver vídeo y revivir</button>
-  <button class="naranja" id="bVida"></button>
+  <button class="naranja" id="bVida">❤ Revivir</button>
   <button id="bSeguir"></button>
   <button class="gris" data-menu>Menú</button>
 </div>
@@ -124,8 +138,10 @@ h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow
     <li>Arrastra las piezas al tablero. No caen, no se giran y no hay reloj.</li>
     <li>Completa filas o columnas para que exploten. Varias a la vez puntúan mucho más.</li>
     <li><b>Combo:</b> sigue limpiando. Se rompe a la cuarta pieza seguida sin limpiar.</li>
+    <li><b>Season:</b> modo de fiesta (febrero, abril, de junio a septiembre, octubre y diciembre). Su pieza brillante tiene un poder y sus bloques resistentes piden dos golpes.</li>
     <li><b>Todo limpio:</b> vaciar el tablero da 3000 puntos extra.</li>
     <li>Pierdes cuando ninguna de las piezas que te quedan cabe.</li>
+    <li><b>Revivir:</b> una vez por partida puedes despejar una zona y seguir.</li>
     <li><b>Truco:</b> mira las 3 piezas antes de poner la primera.</li>
     <li><b>Truco:</b> llena bordes y esquinas; deja libre el centro.</li>
     <li><b>Truco:</b> no gastes dos líneas a la vez si puedes alargar el combo.</li>
@@ -134,14 +150,7 @@ h1{font-size:46px;text-align:center;letter-spacing:2px;line-height:1;text-shadow
   <button id="bCerrarAyuda">Entendido</button>
 </div>
 
-<div id="anuncio" class="capa">
-  <div style="opacity:.6">Anuncio de prueba</div>
-  <div style="font-size:80px" id="adIcono"></div>
-  <h2 id="adTexto"></h2>
-  <div id="adCuenta"></div>
-  <button id="adCerrar"></button>
-</div>
-
+<div id="lluvia"></div>
 <canvas id="efectos"></canvas>
 
 <script src="pyodide.js"></script>
@@ -166,7 +175,6 @@ async function api(nombre, args = {}) {
   S = r;
   return r;
 }
-const hayConexion = () => window.Android ? Android.hayConexion() : navigator.onLine;
 
 /* ---------- sonido ---------- */
 let audio = null;
@@ -191,43 +199,72 @@ addEventListener("touchend", () => {
 function ver(id) {
   document.querySelectorAll(".pantalla").forEach(p => p.classList.toggle("activa", p.id === id));
   document.querySelectorAll(".capa").forEach(c => c.classList.remove("activa"));
-  if (id !== "juego") document.body.className = "";
+  if (id !== "juego") { document.body.className = ""; ambiente(); }
 }
 async function irMenu() {
   await api("estado");
   $("#record").textContent = S.record;
+  const t = S.season, b = $("#bSeason");
+  b.disabled = !t.activa;
+  b.textContent = t.activa ? t.icono + " Season: " + t.nombre : "🔒 Season";
+  $("#notaSeason").textContent = t.activa ? "" :
+    "Vuelve en " + t.proxima.mes + ": " + t.proxima.icono + " " + t.proxima.nombre;
   ver("menu");
+  if (t.activa) { document.body.className = t.id; ambiente(t.cae); }
 }
 
-async function irNiveles() {
-  const {niveles: n} = await api("niveles");
+/* adornos que caen por la pantalla durante una Season */
+function ambiente(icono) {
+  const l = $("#lluvia");
+  if (l.dataset.icono === (icono || "")) return;
+  l.dataset.icono = icono || "";
+  l.innerHTML = "";
+  if (icono) for (let k = 0; k < 14; k++) {
+    const i = document.createElement("i");
+    i.textContent = icono;
+    i.style.cssText = `left:${(k * 7.3) % 100}%;font-size:${14 + k % 4 * 6}px;` +
+      `animation-duration:${7 + k % 5 * 1.7}s;animation-delay:-${k * 1.3}s`;
+    l.appendChild(i);
+  }
+}
+
+async function irNiveles(modo = "aventura") {
+  const {niveles: n, season: t} = await api("niveles", {modo});
+  if (!n) return irMenu();            // la Season se ha cerrado
   const [anio, mes] = n.temporada.split("-");
-  $("#temporada").textContent = "Temporada " + mes + "/" + anio;
+  const esSeason = modo === "season";
+  $("#temporada").textContent = esSeason ? t.icono + " " + t.nombre + " " + anio : "Temporada " + mes + "/" + anio;
   const lista = $("#lista");
   lista.innerHTML = "";
   for (const niv of n.lista) {
     const b = document.createElement("button");
-    b.innerHTML = niv.n + "<small>" + niv.tema.icono +
-      (niv.n <= n.superados ? "✔" : {puntos: "🎯", gemas: niv.tema.gema, piedras: "🧱"}[niv.tipo]) + "</small>";
+    b.innerHTML = niv.n + "<small>" + niv.tema.icono + (niv.n <= n.superados ? "✔" :
+      {puntos: "🎯", gemas: niv.tema.gema, piedras: "🧱", duros: niv.tema.duro}[niv.tipo]) + "</small>";
     b.disabled = niv.n > n.superados + 1;
     b.className = niv.n <= n.superados ? "verde" : "";
-    b.onclick = () => abrirNivel(niv.n);
+    b.onclick = () => abrirNivel(modo, niv.n);
     lista.appendChild(b);
   }
   ver("niveles");
+  $("#poder").textContent = esSeason ? t.poder : "";
+  if (esSeason) { document.body.className = t.id; ambiente(t.cae); }
 }
 
-async function abrirNivel(n) {
-  await api("continuar", {modo: "aventura"});
+async function abrirNivel(modo, n) {
+  await api("continuar", {modo});
   const p = S.partida;
   // se reanuda la partida guardada solo si es del mismo nivel y sigue viva
-  if (p.nivel !== n || p.estado !== "jugando") await api("nueva", {modo: "aventura", nivel: n});
+  if (p && (p.nivel !== n || p.estado !== "jugando")) await api("nueva", {modo, nivel: n});
   entrar();
+  if (S.partida && modo === "season") [523, 784, 659, 1047].forEach((f, k) => nota(f, .15, k * .1, "triangle"));
 }
 
 function entrar() {
+  if (!S.partida) return irMenu();
   ver("juego");
-  document.body.className = S.partida.tema ? S.partida.tema.id : "";
+  const tema = S.partida.tema;
+  document.body.className = tema ? tema.id : "";
+  ambiente(S.partida.modo === "season" ? tema.cae : "");
   medir();
   pintar();
   if (S.partida.estado !== "jugando") mostrarFin();
@@ -237,15 +274,22 @@ function entrar() {
 function medir() {
   const ancho = Math.min(innerWidth, 480) - 24 - 12 - 4 - 14;
   const app = getComputedStyle($("#app"));
-  const alto = innerHeight - parseFloat(app.paddingTop) - parseFloat(app.paddingBottom) - 54 /*banner*/ - 250;
+  const alto = innerHeight - parseFloat(app.paddingTop) - parseFloat(app.paddingBottom) - 250;
   const lado = Math.max(24, Math.floor(Math.min(ancho, alto) / N));
   document.documentElement.style.setProperty("--lado", lado + "px");
 }
 
-function bloque(color, gema) {
+function bloque(color, gema, especial) {
   const d = document.createElement("div");
   d.className = "b c" + color;
-  if (gema) { d.classList.add("gema"); d.dataset.g = S.partida.tema.gema; }
+  const p = S && S.partida, tema = p && p.tema;
+  let icono = gema ? tema.gema : especial ? tema.especial : "";
+  if (p && p.modo === "season" && !icono && color >= 8) {
+    icono = tema.duro;
+    if (color === 8) d.classList.add("agrietado");      // ya recibió un golpe
+  }
+  if (icono) { d.classList.add("gema"); d.dataset.g = icono; }
+  if (especial) d.classList.add("especial");
   return d;
 }
 
@@ -257,7 +301,7 @@ function elementoPieza(pieza, tam) {
   el.style.setProperty("--p", tam + "px");
   el.style.setProperty("--cols", ancho);
   pieza.celdas.forEach(([f, c], k) => {
-    const b = bloque(pieza.color, k === pieza.gema);
+    const b = bloque(pieza.color, k === pieza.gema, pieza.especial);
     b.style.gridArea = (f + 1) + "/" + (c + 1);
     el.appendChild(b);
   });
@@ -289,8 +333,12 @@ function pintar() {
     "Nivel " + p.nivel + " · " + {
       puntos: "🎯 " + p.progreso + " / " + p.meta + " puntos",
       gemas: p.tema.gema + " " + p.progreso + " / " + p.meta,
-      piedras: "🧱 " + p.progreso + " / " + p.meta + " obstáculos"}[p.tipo];
-  $("#combo").textContent = p.combo > 1 ? "🔥 Combo x" + p.combo : "";
+      piedras: "🧱 " + p.progreso + " / " + p.meta + " obstáculos",
+      duros: p.tema.duro + " " + p.progreso + " / " + p.meta + " rotos"}[p.tipo];
+  const tienePoder = p.modo === "season" && p.bandeja.some(z => z && z.especial);
+  $("#combo").classList.toggle("pista", tienePoder);
+  $("#combo").textContent = tienePoder ? p.tema.especial + " " + S.season.poder :
+    p.combo > 1 ? "🔥 Combo x" + p.combo : "";
   const bandeja = $("#bandeja");
   bandeja.innerHTML = "";
   const tam = Math.floor(Math.min(innerWidth, 480) / 3 / 5.6);
@@ -373,7 +421,7 @@ addEventListener("pointercancel", soltar);
 
 /* ---------- efectos ---------- */
 const lienzo = $("#efectos"), ctx = lienzo.getContext("2d");
-const COLORES = ["", "#a855f7", "#06b6d4", "#3b82f6", "#eab308", "#f97316", "#22c55e", "#ef4444", "#94a3b8"];
+const COLORES = ["", "#a855f7", "#06b6d4", "#3b82f6", "#eab308", "#f97316", "#22c55e", "#ef4444", "#94a3b8", "#e2e8f0"];
 let chispas = [];
 function explotar(celdas) {
   lienzo.width = innerWidth; lienzo.height = innerHeight;
@@ -407,13 +455,14 @@ function flotar(texto, color, retraso = 0) {
 }
 function celebrar(ev) {
   if (!ev) return;
-  if (!ev.lineas) { nota(180, .08); return; }
+  if (!ev.borradas.length) { nota(180, .08); return; }
   explotar(ev.borradas);
   const base = 440 * Math.pow(1.12, Math.min(ev.combo, 10));
   for (let k = 0; k <= ev.lineas; k++) nota(base * (1 + k * .26), .18, k * .08);
+  if (ev.especial) { nota(120, .35, 0, "sawtooth"); flotar("¡" + S.partida.tema.especial + "!", "#fff", 100); }
   flotar("+" + ev.puntos, "#fff");
   if (ev.lineas > 1) flotar("¡" + ev.lineas + " líneas!", "#22d3ee", 250);
-  if (ev.combo > 1) flotar("Combo x" + ev.combo, "#facc15", 500);
+  if (ev.lineas && ev.combo > 1) flotar("Combo x" + ev.combo, "#facc15", 500);
   if (ev.todo_limpio) flotar("¡TODO LIMPIO!", "#4ade80", 750);
   const t = $("#tablero");
   t.classList.remove("sacude"); void t.offsetWidth; t.classList.add("sacude");
@@ -421,26 +470,22 @@ function celebrar(ev) {
 
 /* ---------- fin de partida ---------- */
 function mostrarFin() {
-  const p = S.partida, gana = p.estado === "ganado", av = p.modo === "aventura";
+  const p = S.partida, gana = p.estado === "ganado", av = p.modo !== "clasico";
   $("#cartel").textContent = gana ? "🏆" : "🧱";
   $("#finTitulo").textContent = gana ? "¡Nivel " + p.nivel + " superado!" : "Sin movimientos";
   $("#finTexto").textContent = p.puntos + " puntos" +
-    (!av && p.puntos && p.puntos >= S.record ? " · ¡Récord!" : "") +
-    (!gana && !p.revivido && !hayConexion() ? " · Sin conexión: no hay vídeos" : "");
+    (!av && p.puntos && p.puntos >= S.record ? " · ¡Récord!" : "");
   const puede = !gana && !p.revivido;
-  $("#bVideo").style.display = puede ? "" : "none";
-  $("#bVideo").disabled = !hayConexion();
-  $("#bVida").style.display = puede && S.vida_gratis > 0 ? "" : "none";
-  $("#bVida").textContent = "❤ Usar vida gratis (" + S.vida_gratis + ")";
-  $("#bSeguir").textContent = gana ? (p.nivel < 30 ? "Siguiente nivel" : "Ver niveles") :
+  $("#bVida").style.display = puede ? "" : "none";
+  $("#bSeguir").textContent = gana ? (p.nivel < p.niveles ? "Siguiente nivel" : "Ver niveles") :
     (av ? "Reintentar nivel" : "Jugar otra vez");
   $("#fin").classList.add("activa");
   if (gana) [523, 659, 784, 1047].forEach((f, k) => nota(f, .25, k * .12));
   else [300, 240, 180].forEach((f, k) => nota(f, .3, k * .18, "sawtooth"));
 }
 
-async function revivir(metodo) {
-  await api("revivir", {metodo});
+async function revivir() {
+  await api("revivir");
   const ev = S.evento;
   $("#fin").classList.remove("activa");
   if (ev) { explotar(ev.borradas); nota(660, .3); }
@@ -448,47 +493,10 @@ async function revivir(metodo) {
   if (S.partida.estado !== "jugando") mostrarFin();
 }
 
-/* ---------- anuncios simulados (no hay red publicitaria conectada) ---------- */
-const ADS = [["🍕", "Pizzería El Bloque"], ["🚗", "Autos Tetra"], ["🎧", "Cascos Combo"], ["🌵", "Viajes Desierto"]];
-let adN = 0, adTimer = null;
-function banner() {
-  const ve = hayConexion();
-  $("#banner").style.display = ve ? "flex" : "none";
-  const [i, t] = ADS[adN % ADS.length];
-  $("#banner span").textContent = i + " " + t;
-}
-setInterval(() => { adN++; banner(); }, 8000);
-addEventListener("online", banner);
-addEventListener("offline", banner);
-
-/* Devuelve true si se vio hasta el final. */
-function anuncio(segundos, premio) {
-  return new Promise(ok => {
-    const [i, t] = ADS[++adN % ADS.length];
-    $("#adIcono").textContent = i; $("#adTexto").textContent = t;
-    const boton = $("#adCerrar");
-    let quedan = segundos;
-    const refresca = () => {
-      $("#adCuenta").textContent = quedan > 0 ?
-        (premio ? "Revives en " : "Puedes saltarlo en ") + quedan + " s" : "";
-      boton.textContent = premio ? (quedan > 0 ? "Cerrar sin premio" : "Revivir") : "Saltar";
-      boton.disabled = !premio && quedan > 0;
-    };
-    refresca();
-    $("#anuncio").classList.add("activa");
-    clearInterval(adTimer);
-    adTimer = setInterval(() => { if (quedan > 0) quedan--; refresca(); }, 1000);
-    boton.onclick = () => {
-      clearInterval(adTimer);
-      $("#anuncio").classList.remove("activa");
-      ok(quedan <= 0);
-    };
-  });
-}
-
 /* ---------- botones ---------- */
 $("#bClasico").onclick = async () => { await api("continuar", {modo: "clasico"}); entrar(); };
-$("#bAventura").onclick = irNiveles;
+$("#bAventura").onclick = () => irNiveles("aventura");
+$("#bSeason").onclick = () => irNiveles("season");
 $("#bAyuda").onclick = () => $("#ayuda").classList.add("activa");
 $("#bCerrarAyuda").onclick = () => $("#ayuda").classList.remove("activa");
 const textoSonido = () => $("#bSonido").textContent = sonido ? "🔊 Sonido" : "🔇 Sin sonido";
@@ -504,22 +512,17 @@ $("#bSi").onclick = async () => {
   await api("nueva", {modo: S.partida.modo, nivel: S.partida.nivel});
   entrar();
 };
-$("#bVida").onclick = () => revivir("gratis");
-$("#bVideo").onclick = async () => {
-  if (hayConexion() && await anuncio(5, true)) revivir("video");
-};
+$("#bVida").onclick = revivir;
 $("#bSeguir").onclick = async () => {
   const p = S.partida;
   $("#fin").classList.remove("activa");
-  if (hayConexion()) await anuncio(3, false);       // anuncio entre partidas
-  if (p.estado === "ganado" && p.nivel >= 30) return irNiveles();
+  if (p.estado === "ganado" && p.nivel >= p.niveles) return irNiveles(p.modo);
   await api("nueva", {modo: p.modo, nivel: p.estado === "ganado" ? p.nivel + 1 : p.nivel});
   entrar();
 };
 
 /* Botón "atrás" de Android. Devuelve false si hay que salir de la app. */
 function atras() {
-  if ($("#anuncio").classList.contains("activa")) return true;
   const capa = $("#ayuda.activa, #confirmar.activa");
   if (capa) { capa.classList.remove("activa"); return true; }
   if ($("#menu").classList.contains("activa")) return false;
@@ -534,7 +537,6 @@ if (!window.Android && !window.MotorWeb) setInterval(() => fetch("/vivo").catch(
 const LOGO = [[1,1,0,2],[3,1,2,2],[3,3,3,2],[0,4,4,4]];
 LOGO.flat().forEach(v => { const d = document.createElement("div"); if (v) d.className = "b c" + [0,7,2,6,4][v]; $("#logo").appendChild(d); });
 textoSonido();
-banner();
 irMenu();
 </script>
 </body>
